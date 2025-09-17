@@ -4,11 +4,18 @@ project(crtp_example)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Add optimization flags
-if(NOT CMAKE_BUILD_TYPE)
-  set(CMAKE_BUILD_TYPE Release)
-endif()
-set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+# List of optimization levels
+set(OPT_LEVELS O0 O1 O2 O3)
 
-add_executable(crtp crtp.cpp)
-add_executable(virtual virtual.cpp)
+# List of sources
+set(SOURCES crtp.cpp virtual.cpp)
+
+foreach(SRC IN LISTS SOURCES)
+    foreach(OPT IN LISTS OPT_LEVELS)
+        # Create target name, e.g., crtp_O0, virtual_O3
+        set(TARGET "${SRC}_${OPT}")
+        string(REPLACE ".cpp" "" TARGET ${TARGET})
+        add_executable(${TARGET} ${SRC})
+        target_compile_options(${TARGET} PRIVATE -${OPT})
+    endforeach()
+endforeach()

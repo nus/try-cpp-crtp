@@ -6,13 +6,13 @@ This repository demonstrates and benchmarks the difference in performance betwee
 
 ## How to build and run
 
-1. **Clone the repository**  
+1. **Clone the repository**
    ```sh
    git clone <your-repo-url>
    cd try-cpp-crtp
    ```
 
-2. **Build with CMake**  
+2. **Build with CMake**
    ```sh
    mkdir build
    cd build
@@ -20,7 +20,7 @@ This repository demonstrates and benchmarks the difference in performance betwee
    make
    ```
 
-3. **Run the executables**  
+3. **Run the executables**
    ```sh
    ./crtp <limit> <increment>
    ./virtual <limit> <increment>
@@ -30,14 +30,42 @@ This repository demonstrates and benchmarks the difference in performance betwee
 
 ## How to measure the execution time
 
-You can use the `time` command in Linux to measure the speed:
+From the project root directory, execute after build:
 
 ```sh
-time ./crtp 100000000 1
-time ./virtual 100000000 1
+bash benchmark.sh
 ```
 
-This will display the real execution time for each implementation.
+The script will:
+- Show your OS and CPU information.
+- Run each executable with a large iteration count and increment value.
+- Output a Markdown table summarizing the elapsed time for each optimization level and implementation.
+
+The output table will look like:
+
+```
+Benchmarking CRTP and Virtual executables with 1234567890 iterations and increment 3
+
+System Information:
+Linux codespaces-dfbce7 6.8.0-1030-azure #35~22.04.1-Ubuntu SMP Mon May 26 18:08:30 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+
+CPU Information:
+Architecture:                         x86_64
+CPU(s):                               2
+On-line CPU(s) list:                  0,1
+Model name:                           AMD EPYC 7763 64-Core Processor
+Thread(s) per core:                   2
+Core(s) per socket:                   1
+Socket(s):                            1
+NUMA node0 CPU(s):                    0,1
+
+| Compiler Option | Virtual (sec) | CRTP (sec) |
+|-----------------|---------------|------------|
+| O0              | 3.51          | 5.15       |
+| O1              | 2.09          | 0.40       |
+| O2              | 0.59          | 0.00       |
+| O3              | 0.60          | 0.00       |
+```
 
 ## Assembly view
 
